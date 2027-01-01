@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1f4e5f">
+<title>עץ המשפחה</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Bellefair&display=swap">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="gate" class="panel gate"><img src="icon.svg" alt="" width="150" height="150"><h2>עץ המשפחה</h2><p id="gatemsg">טוען…</p><button class="btn" id="login" hidden>כניסה עם Google</button> <button class="btn" id="logout" hidden>התנתקות</button></div>
+<div id="admin" class="wrap" hidden></div>
+<div id="app" hidden>
+<header><div class="wrap">
+  <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTEyIiBmaWxsPSIjMWQyYjQ1Ii8+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2UyYmQ1ZiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4KPGNpcmNsZSBjeD0iMjU2IiBjeT0iMjU2IiByPSIyMTIiIHN0cm9rZS13aWR0aD0iOSIvPgo8Y2lyY2xlIGN4PSIyNTYiIGN5PSIyNTYiIHI9IjE5NiIgc3Ryb2tlLXdpZHRoPSIyLjUiIG9wYWNpdHk9Ii42Ii8+CjxwYXRoIGQ9Ik04MiAyNTZIMTc4TTMzNCAyNTZINDMwIiBzdHJva2Utd2lkdGg9IjQiIG9wYWNpdHk9Ii43NSIvPgo8cGF0aCBkPSJNMjAwIDI1NmE1NiA1NiAwIDAgMSAxMTIgMCIgc3Ryb2tlLXdpZHRoPSI0IiBvcGFjaXR5PSIuNzUiLz4KPHBhdGggZD0iTTI1NiAyNTZWODhNMjU2IDIxMkMyNTYgMTY0IDIxMiAxNTAgMTcwIDE0Mk0yNTYgMjEyQzI1NiAxNjQgMzAwIDE1MCAzNDIgMTQyTTI1NiAxNjJDMjU2IDEzMCAyMzIgMTE4IDIwNiAxMDBNMjU2IDE2MkMyNTYgMTMwIDI4MCAxMTggMzA2IDEwME0yNTYgMjQ4QzIxMiAyNDQgMTQ0IDIzOCAxMTIgMTk4TTI1NiAyNDhDMzAwIDI0NCAzNjggMjM4IDQwMCAxOTgiIHN0cm9rZS13aWR0aD0iMTIiLz4KPHBhdGggZD0iTTI1NiAyNTZWNDI0TTI1NiAzMDBDMjU2IDM0OCAyMTIgMzYyIDE3MCAzNzBNMjU2IDMwMEMyNTYgMzQ4IDMwMCAzNjIgMzQyIDM3ME0yNTYgMzUwQzI1NiAzODIgMjMyIDM5NCAyMDYgNDEyTTI1NiAzNTBDMjU2IDM4MiAyODAgMzk0IDMwNiA0MTJNMjU2IDI2NEMyMTIgMjY4IDE0NCAyNzQgMTEyIDMxNE0yNTYgMjY0QzMwMCAyNjggMzY4IDI3NCA0MDAgMzE0IiBzdHJva2Utd2lkdGg9IjEwIi8+CjwvZz4KPGcgZmlsbD0iI2UyYmQ1ZiI+CjxjaXJjbGUgY3g9IjI1NiIgY3k9Ijg2IiByPSIxNSIvPjxjaXJjbGUgY3g9IjE3MCIgY3k9IjE0MiIgcj0iMTQiLz48Y2lyY2xlIGN4PSIzNDIiIGN5PSIxNDIiIHI9IjE0Ii8+PGNpcmNsZSBjeD0iMjA2IiBjeT0iMTAwIiByPSIxMyIvPjxjaXJjbGUgY3g9IjMwNiIgY3k9IjEwMCIgcj0iMTMiLz48Y2lyY2xlIGN4PSIxMTIiIGN5PSIxOTgiIHI9IjE0Ii8+PGNpcmNsZSBjeD0iNDAwIiBjeT0iMTk4IiByPSIxNCIvPgo8L2c+Cjwvc3ZnPgo=" alt=""><div>
+  <h1 id="title">עץ המשפחה</h1>
+  <div class="credit" id="credit"></div>
+  </div></div>
+  <div class="proto" id="proto"></div>
+  <div class="editbar"><button id="edit" aria-pressed="false">מצב עריכה</button></div>
+  <nav id="nav"></nav>
+</div></header>
+<main id="main"></main>
+<footer id="foot"></footer>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script src="cloud.js"></script>
+</body>
+</html>

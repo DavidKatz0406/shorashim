@@ -1,0 +1,12 @@
+# לעולם לא להעלות נתונים
+*.json
+!firebase.json
+*.docx
+*.doc
+*.pptx
+*.pdf
+*.png
+!icon-*.png
+*.jpg
+*.zip
+.DS_Store

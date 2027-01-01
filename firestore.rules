@@ -1,0 +1,60 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function email() { return request.auth.token.email.lower(); }
+    function signedIn() { return request.auth != null && request.auth.token.email_verified == true; }
+    function member() { return signedIn() && exists(/databases/$(database)/documents/members/$(email())); }
+    function role() { return get(/databases/$(database)/documents/members/$(email())).data.role; }
+    function editor() { return member() && role() in ['owner', 'editor']; }
+    function owner() { return member() && role() == 'owner'; }
+
+    match /members/{m} {
+      allow get: if signedIn() && (m == email() || owner());
+      allow list: if owner();
+      allow create, update: if owner() && request.resource.data.role in ['owner', 'editor', 'member'];
+      allow delete: if owner();
+    }
+    function item(i) { return get(/databases/$(database)/documents/items/$(i)).data; }
+    function visible(d) { return d.status == 'approved' || d.by == email() || editor(); }
+
+    match /files/{f} {
+      allow read: if member();
+      allow write: if owner();
+      match /parts/{p} {
+        allow read: if member();
+        allow write: if owner();
+      }
+    }
+    match /data/{d} {
+      allow read: if member();
+      allow write: if owner();
+    }
+    match /checks/{c} {
+      allow read: if member();
+      allow create, update: if editor() && request.resource.data.by == email();
+      allow delete: if editor();
+    }
+    match /fixes/{f} {
+      allow read: if member();
+      allow create: if member() && request.resource.data.by == email();
+      allow delete: if editor() || (member() && resource.data.by == email());
+    }
+    match /items/{i} {
+      allow read: if member() && visible(resource.data);
+      allow create: if member() && request.resource.data.by == email() && request.resource.data.status == 'pending'
+        && request.resource.data.keys().hasOnly(['u','who','note','name','type','n','by','status','ts'])
+        && request.resource.data.n is int && request.resource.data.n >= 0 && request.resource.data.n <= 8
+        && (request.resource.data.n == 0 || request.resource.data.type.matches('image/(jpeg|png|gif|webp|heic|heif)|application/pdf|application/msword|application/vnd[.]openxmlformats-officedocument[.].*'));
+      allow update: if editor() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']);
+      allow delete: if editor() || (member() && resource.data.by == email());
+
+      match /parts/{p} {
+        allow read: if member() && visible(item(i));
+        allow create: if member() && item(i).by == email() && item(i).status == 'pending'
+          && p.matches('[0-7]') && int(p) < item(i).n
+          && request.resource.data.keys().hasOnly(['b']) && request.resource.data.b is bytes && request.resource.data.b.size() <= 700000;
+        allow delete: if editor() || (member() && item(i).by == email());
+      }
+    }
+  }
+}
