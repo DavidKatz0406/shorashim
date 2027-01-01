@@ -91,7 +91,7 @@ function checks(m){
       try{await put({id,u:'@check',about:c.t,verdict,note:note.value.trim(),at:today()});msg.textContent='נשמר: '+VERDICT[verdict]}catch(e){fail(msg,e)}};
     note.onchange=save;
     if(editing)box.append(el('div',{class:'choice'},...btns),note,msg);else box.append(msg);
-    getOne(id).then(r=>{if(r){verdict=r.verdict;note.value=r.note;mark();msg.textContent=(editing?'נשמר: ':'הכרעת '+T.meta.editor+': ')+VERDICT[r.verdict]+(!editing&&r.note?' – '+r.note:'')}}).catch(e=>fail(msg,e));
+    getOne(id).then(r=>r||(c.v?{verdict:c.v,note:''}:null)).then(r=>{if(r){verdict=r.verdict;note.value=r.note;mark();msg.textContent=(editing?'נשמר: ':'הכרעת '+T.meta.editor+': ')+VERDICT[r.verdict]+(!editing&&r.note?' – '+r.note:'')}}).catch(e=>fail(msg,e));
     m.append(box)});
   const many=(title,rows)=>el('details',{class:'panel'},el('summary',{},title+' ('+rows.length+')'),...rows);
   const jump=n=>el('button',{class:'link',onclick:()=>go('person',n)},n);
