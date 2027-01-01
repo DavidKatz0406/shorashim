@@ -7,6 +7,7 @@
 *.pdf
 *.png
 !icon-*.png
+!apple-touch-icon.png
 *.jpg
 *.zip
 .DS_Store
